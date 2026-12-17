@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101522">
+
+  <title>DesignX AI - Photo & Video Editor</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h2>✨ DesignX AI</h2>
+  <p>All-in-One AI Editing Studio</p>
+</header>
+
+<main>
+
+  <section class="hero">
+    <h1>Create Amazing Designs</h1>
+    <p>Edit Photos and Videos with One Click</p>
+  </section>
+
+  <section class="studios">
+
+    <button onclick="openStudio('photo')">
+      📸 Photo Studio
+      <small>Edit Your Photos</small>
+    </button>
+
+    <button onclick="openStudio('video')">
+      🎬 Video Studio
+      <small>Create Amazing Videos</small>
+    </button>
+
+  </section>
+
+  <section id="editor">
+
+    <h2>Upload Your Media</h2>
+
+    <input
+      type="file"
+      id="media"
+      accept="image/*,video/*"
+      multiple
+    >
+
+    <div id="preview"></div>
+
+    <button onclick="generate()">
+      ✨ Generate Designs
+    </button>
+
+    <div id="results"></div>
+
+  </section>
+
+  <section class="features">
+    <h2>Our Features</h2>
+    <p>AI Photo Editing</p>
+    <p>AI Video Editing</p>
+    <p>Photo to Video</p>
+    <p>5 Video Variations</p>
+    <p>Free Download</p>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 DesignX AI. All Rights Reserved.</p>
+</footer>
+
+<script src="app.js"></script>
+
+</body>
+</html>
