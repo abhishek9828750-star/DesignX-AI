@@ -1,0 +1,11 @@
+
+{
+  "name": "DesignX AI",
+  "short_name": "DesignX",
+  "description": "Free AI Photo and Video Editor",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101522",
+  "theme_color": "#7657ef",
+  "orientation": "any"
+}
