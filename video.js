@@ -1,200 +1,238 @@
+"use strict";
 
-const videoFiles = document.getElementById("videoFiles");
-const videoPreview = document.getElementById("videoPreview");
-const videoResult = document.getElementById("videoResult");
-const generateButton = document.getElementById("generateVideo");
+const videoInput = document.getElementById("videoInput");
+const musicInput = document.getElementById("musicInput");
+const video = document.getElementById("videoPreview");
+const placeholder = document.getElementById("videoPlaceholder");
+const speedControl = document.getElementById("speedControl");
+const speedValue = document.getElementById("speedValue");
+const filterSelect = document.getElementById("videoFilter");
+const startInput = document.getElementById("startTime");
+const endInput = document.getElementById("endTime");
+const startValue = document.getElementById("startValue");
+const endValue = document.getElementById("endValue");
+const exportBtn = document.getElementById("exportBtn");
 
-let selectedImages = [];
-let generatedVideoURL = null;
+let videoURL = null;
+let musicURL = null;
+let exporting = false;
 
-const styles = {
-  cinematic: { duration: 3000, filter: "contrast(1.2) saturate(1.2)" },
-  reels: { duration: 2000, filter: "saturate(1.5) contrast(1.1)" },
-  professional: { duration: 3000, filter: "contrast(1.1) brightness(1.05)" },
-  slow: { duration: 4000, filter: "saturate(1.1)" },
-  creative: { duration: 2500, filter: "hue-rotate(10deg) saturate(1.5)" }
-};
-
-videoFiles.addEventListener("change", function () {
-  selectedImages = [];
-  videoPreview.innerHTML = "";
-  videoResult.innerHTML = "<h3>Your Video Results</h3><p>Select images and create a video.</p>";
-
-  if (generatedVideoURL) {
-    URL.revokeObjectURL(generatedVideoURL);
-    generatedVideoURL = null;
+videoInput.addEventListener("change", () => {
+  const file = videoInput.files[0];
+  if (!file || !file.type.startsWith("video/")) {
+    alert("Please select a video.");
+    return;
   }
 
-  Array.from(this.files).forEach(file => {
-    if (!file.type.startsWith("image/")) {
-      return;
-    }
+  if (videoURL) URL.revokeObjectURL(videoURL);
+  videoURL = URL.createObjectURL(file);
+  video.src = videoURL;
+  video.hidden = false;
+  placeholder.style.display = "none";
+  video.load();
+});
 
-    const url = URL.createObjectURL(file);
-    const image = new Image();
+video.addEventListener("loadedmetadata", () => {
+  startInput.max = video.duration;
+  endInput.max = video.duration;
+  startInput.value = 0;
+  endInput.value = video.duration;
+  startValue.textContent = "0 sec";
+  endValue.textContent = video.duration.toFixed(1) + " sec";
+  exportBtn.disabled = false;
+});
 
-    image.onload = function () {
-      selectedImages.push(image);
+musicInput.addEventListener("change", () => {
+  const file = musicInput.files[0];
+  if (!file || !file.type.startsWith("audio/")) {
+    alert("Please select an audio file.");
+    return;
+  }
 
-      const previewImage = document.createElement("img");
-      previewImage.src = url;
-      previewImage.alt = file.name;
+  if (musicURL) URL.revokeObjectURL(musicURL);
+  musicURL = URL.createObjectURL(file);
+  alert("Music selected successfully!");
+});
 
-      videoPreview.appendChild(previewImage);
-    };
+function setSpeed(speed) {
+  speedControl.value = speed;
+  video.playbackRate = speed;
+  speedValue.textContent = speed + "x";
+}
 
-    image.onerror = function () {
-      URL.revokeObjectURL(url);
-    };
+speedControl.addEventListener("input", () => {
+  setSpeed(Number(speedControl.value));
+});
 
-    image.src = url;
-  });
+filterSelect.addEventListener("change", () => {
+  video.style.filter = filterSelect.value;
+});
 
-  if (!this.files.length) {
-    alert("Please select photos first!");
+startInput.addEventListener("input", () => {
+  let start = Number(startInput.value);
+  let end = Number(endInput.value);
+
+  if (start >= end) {
+    start = Math.max(0, end - 0.1);
+    startInput.value = start;
+  }
+
+  startValue.textContent = start.toFixed(1) + " sec";
+  video.currentTime = start;
+});
+
+endInput.addEventListener("input", () => {
+  let end = Number(endInput.value);
+  let start = Number(startInput.value);
+
+  if (end <= start) {
+    end = Math.min(video.duration, start + 0.1);
+    endInput.value = end;
+  }
+
+  endValue.textContent = end.toFixed(1) + " sec";
+});
+
+video.addEventListener("timeupdate", () => {
+  if (!exporting && video.currentTime >= Number(endInput.value)) {
+    video.pause();
   }
 });
 
-function wait(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
-
-function createVideo() {
-  if (selectedImages.length === 0) {
-    alert("Please upload at least one photo!");
+function resetVideo() {
+  if (!video.src) {
+    alert("Upload a video first.");
     return;
   }
 
-  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) {
-    alert("Video recording is not supported in this browser. Please try Chrome.");
+  video.pause();
+  video.currentTime = 0;
+  setSpeed(1);
+  filterSelect.value = "none";
+  video.style.filter = "none";
+  startInput.value = 0;
+  endInput.value = video.duration;
+  startValue.textContent = "0 sec";
+  endValue.textContent = video.duration.toFixed(1) + " sec";
+}
+
+function getMimeType() {
+  const types = [
+    "video/webm;codecs=vp9",
+    "video/webm;codecs=vp8",
+    "video/webm"
+  ];
+
+  return types.find(type => MediaRecorder.isTypeSupported(type)) || "";
+}
+
+async function exportVideo() {
+  if (!video.src) {
+    alert("Upload a video first.");
     return;
   }
 
-  const styleName = document.getElementById("videoStyle").value;
-  const quality = document.getElementById("videoQuality").value;
-  const style = styles[styleName];
-
-  const canvas = document.createElement("canvas");
-  const ctx = canvas.getContext("2d");
-
-  canvas.width = quality === "1080" ? 1920 : 1280;
-  canvas.height = quality === "1080" ? 1080 : 720;
-
-  const stream = canvas.captureStream(30);
-
-  let mimeType = "video/webm";
-
-  if (MediaRecorder.isTypeSupported("video/webm;codecs=vp9")) {
-    mimeType = "video/webm;codecs=vp9";
-  } else if (MediaRecorder.isTypeSupported("video/webm;codecs=vp8")) {
-    mimeType = "video/webm;codecs=vp8";
+  if (!window.MediaRecorder || !video.captureStream) {
+    alert("Video export is not supported in this browser. Try Chrome.");
+    return;
   }
 
-  const recorder = new MediaRecorder(stream, {
-    mimeType: mimeType
-  });
+  if (exporting) return;
 
-  const chunks = [];
+  exporting = true;
+  exportBtn.disabled = true;
+  exportBtn.textContent = "Processing...";
 
-  recorder.ondataavailable = function (event) {
-    if (event.data.size > 0) {
-      chunks.push(event.data);
+  const start = Number(startInput.value);
+  const end = Number(endInput.value);
+  const oldTime = video.currentTime;
+  const oldSpeed = video.playbackRate;
+  const wasMuted = video.muted;
+
+  let stream = null;
+  let recorder = null;
+  let chunks = [];
+
+  try {
+    video.pause();
+    video.currentTime = start;
+
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error("Video seek timeout")), 10000);
+      video.addEventListener("seeked", () => {
+        clearTimeout(timer);
+        resolve();
+      }, { once: true });
+    });
+
+    const type = getMimeType();
+    stream = video.captureStream();
+
+    recorder = type
+      ? new MediaRecorder(stream, { mimeType: type })
+      : new MediaRecorder(stream);
+
+    recorder.ondataavailable = event => {
+      if (event.data.size > 0) chunks.push(event.data);
+    };
+
+    const finished = new Promise((resolve, reject) => {
+      recorder.onstop = resolve;
+      recorder.onerror = () => reject(new Error("Recording failed"));
+    });
+
+    recorder.start(500);
+
+    video.muted = false;
+    await video.play();
+
+    await new Promise((resolve, reject) => {
+      const check = () => {
+        if (video.currentTime >= end || video.ended) {
+          video.pause();
+          resolve();
+        } else if (video.error) {
+          reject(new Error("Video playback failed"));
+        } else {
+          requestAnimationFrame(check);
+        }
+      };
+      check();
+    });
+
+    if (recorder.state !== "inactive") recorder.stop();
+    await finished;
+
+    const blob = new Blob(chunks, {
+      type: recorder.mimeType || "video/webm"
+    });
+
+    if (!blob.size) throw new Error("No video data created");
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "DesignX-AI-Edited-Video.webm";
+    link.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+
+    alert("Video exported! Check your Downloads folder.");
+  } catch (error) {
+    if (recorder && recorder.state !== "inactive") recorder.stop();
+    alert("Export failed: " + error.message);
+  } finally {
+    video.pause();
+    video.playbackRate = oldSpeed;
+    video.muted = wasMuted;
+    video.currentTime = Math.min(oldTime, video.duration || 0);
+
+    if (stream) {
+      stream.getTracks().forEach(track => track.stop());
     }
-  };
 
-  recorder.onstop = function () {
-    const blob = new Blob(chunks, { type: mimeType });
-
-    if (generatedVideoURL) {
-      URL.revokeObjectURL(generatedVideoURL);
-    }
-
-    generatedVideoURL = URL.createObjectURL(blob);
-
-    stream.getTracks().forEach(track => track.stop());
-
-    showVideoResult(generatedVideoURL);
-  };
-
-  recorder.start();
-
-  generateButton.disabled = true;
-  generateButton.textContent = "Creating Video... Please Wait";
-
-  let currentImage = 0;
-
-  async function renderImages() {
-    for (const image of selectedImages) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      ctx.fillStyle = "#000000";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.filter = style.filter;
-
-      const scale = Math.min(
-        canvas.width / image.width,
-        canvas.height / image.height
-      );
-
-      const width = image.width * scale;
-      const height = image.height * scale;
-
-      ctx.drawImage(
-        image,
-        (canvas.width - width) / 2,
-        (canvas.height - height) / 2,
-        width,
-        height
-      );
-
-      ctx.filter = "none";
-
-      await wait(style.duration);
-
-      currentImage++;
-    }
-
-    recorder.stop();
-
-    generateButton.disabled = false;
-    generateButton.textContent = "✨ Create My Video";
+    exporting = false;
+    exportBtn.disabled = false;
+    exportBtn.textContent = "⬇ Export Video";
   }
-
-  renderImages().catch(function (error) {
-    console.error(error);
-
-    if (recorder.state !== "inactive") {
-      recorder.stop();
-    }
-
-    generateButton.disabled = false;
-    generateButton.textContent = "✨ Create My Video";
-
-    alert("Video creation failed. Please try again.");
-  });
 }
-
-function showVideoResult(url) {
-  videoResult.innerHTML = "";
-
-  const heading = document.createElement("h3");
-  heading.textContent = "Your Video Is Ready!";
-
-  const video = document.createElement("video");
-  video.src = url;
-  video.controls = true;
-  video.playsInline = true;
-
-  const download = document.createElement("a");
-  download.href = url;
-  download.download = "DesignX-AI-Video.webm";
-  download.className = "download-link";
-  download.textContent = "⬇ Download Video";
-
-  videoResult.appendChild(heading);
-  videoResult.appendChild(video);
-  videoResult.appendChild(download);
-}
-
-generateButton.addEventListener("click", createVideo);
