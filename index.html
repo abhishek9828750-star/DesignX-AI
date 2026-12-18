@@ -4,79 +4,113 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101522">
+  <meta name="theme-color" content="#0b1020">
 
-  <title>DesignX AI - Photo & Video Editor</title>
+  <title>DesignX AI - Photo & Video Studio</title>
 
-  <link rel="manifest" href="manifest.json">
+  <meta name="description" content="DesignX AI is your free photo and video editing studio.">
+
   <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
 </head>
 
 <body>
 
-<header>
-  <h2>✨ DesignX AI</h2>
-  <p>All-in-One AI Editing Studio</p>
-</header>
+  <header class="navbar">
+    <a href="index.html" class="logo">✨ DesignX AI</a>
 
-<main>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#studios">Studios</a>
+      <a href="#features">Features</a>
+    </nav>
+  </header>
 
-  <section class="hero">
-    <h1>Create Amazing Designs</h1>
-    <p>Edit Photos and Videos with One Click</p>
-  </section>
+  <main>
 
-  <section class="studios">
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="tag">YOUR CREATIVE WORLD</span>
 
-    <button onclick="openStudio('photo')">
-      📸 Photo Studio
-      <small>Edit Your Photos</small>
-    </button>
+        <h1>Create Amazing Designs with <span>DesignX AI</span></h1>
 
-    <button onclick="openStudio('video')">
-      🎬 Video Studio
-      <small>Create Amazing Videos</small>
-    </button>
+        <p>
+          Edit photos, create videos and bring your creativity to life
+          with one powerful editing platform.
+        </p>
 
-  </section>
+        <a href="#studios" class="primary-btn">Start Creating →</a>
+      </div>
+    </section>
 
-  <section id="editor">
+    <section class="section" id="studios">
+      <div class="section-heading">
+        <span class="tag">CREATE SOMETHING NEW</span>
+        <h2>Choose Your Studio</h2>
+        <p>Select a studio and start editing.</p>
+      </div>
 
-    <h2>Upload Your Media</h2>
+      <div class="studio-grid">
 
-    <input
-      type="file"
-      id="media"
-      accept="image/*,video/*"
-      multiple
-    >
+        <a href="photo-editor.html" class="studio-card">
+          <div class="studio-icon">📸</div>
+          <h3>Photo Studio</h3>
+          <p>Edit, enhance, crop and customize your photos.</p>
+          <span>Open Photo Studio →</span>
+        </a>
 
-    <div id="preview"></div>
+        <a href="video-editor.html" class="studio-card">
+          <div class="studio-icon">🎬</div>
+          <h3>Video Studio</h3>
+          <p>Create videos, reels and creative photo slideshows.</p>
+          <span>Open Video Studio →</span>
+        </a>
 
-    <button onclick="generate()">
-      ✨ Generate Designs
-    </button>
+      </div>
+    </section>
 
-    <div id="results"></div>
+    <section class="section" id="features">
+      <div class="section-heading">
+        <span class="tag">POWERFUL TOOLS</span>
+        <h2>Explore Features</h2>
+      </div>
 
-  </section>
+      <div class="feature-grid">
 
-  <section class="features">
-    <h2>Our Features</h2>
-    <p>AI Photo Editing</p>
-    <p>AI Video Editing</p>
-    <p>Photo to Video</p>
-    <p>5 Video Variations</p>
-    <p>Free Download</p>
-  </section>
+        <div class="feature-card">
+          <span>🖼️</span>
+          <h3>Photo Editing</h3>
+          <p>Brightness, contrast, filters and rotation.</p>
+        </div>
 
-</main>
+        <div class="feature-card">
+          <span>🎥</span>
+          <h3>Video Editing</h3>
+          <p>Basic video editing and creative effects.</p>
+        </div>
 
-<footer>
-  <p>© 2026 DesignX AI. All Rights Reserved.</p>
-</footer>
+        <div class="feature-card">
+          <span>✨</span>
+          <h3>Creative Styles</h3>
+          <p>Explore cinematic and professional styles.</p>
+        </div>
 
-<script src="app.js"></script>
+        <div class="feature-card">
+          <span>⬇️</span>
+          <h3>Free Downloads</h3>
+          <p>Download your supported edited creations.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <h2>✨ DesignX AI</h2>
+    <p>Your Creativity. Your Studio. Your Design.</p>
+    <p>© 2026 DesignX AI. All Rights Reserved.</p>
+  </footer>
 
 </body>
 </html>
