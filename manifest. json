@@ -1,11 +1,30 @@
 
 {
-  "name": "DesignX AI",
-  "short_name": "DesignX",
-  "description": "Free AI Photo and Video Editor",
-  "start_url": "./",
+  "id": "./",
+  "name": "DesignX AI - Photo and Video Editor",
+  "short_name": "DesignX AI",
+  "description": "Free Photo and Video Editing Studio",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#101522",
+  "orientation": "any",
+  "background_color": "#0b1020",
   "theme_color": "#7657ef",
-  "orientation": "any"
+  "categories": [
+    "photo",
+    "video",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
