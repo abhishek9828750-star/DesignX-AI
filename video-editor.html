@@ -1,208 +1,122 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1020">
-
-  <title>DesignX AI - Video Studio</title>
-
-  <link rel="stylesheet" href="style.css">
-
-  <style>
-    .video-workspace {
-      max-width: 950px;
-      margin: 35px auto;
-      padding: 25px;
-      background: #171f35;
-      border: 1px solid #303b55;
-      border-radius: 18px;
-    }
-
-    .video-workspace h1 {
-      margin-bottom: 10px;
-    }
-
-    .video-workspace p {
-      color: #b8c1d6;
-      margin-bottom: 20px;
-    }
-
-    .video-upload {
-      display: block;
-      padding: 25px;
-      border: 2px dashed #7657ef;
-      border-radius: 14px;
-      text-align: center;
-      margin: 20px 0;
-    }
-
-    .video-upload input {
-      display: block;
-      max-width: 100%;
-      margin: 15px auto 0;
-    }
-
-    .video-preview {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 20px 0;
-    }
-
-    .video-preview img {
-      width: 100%;
-      max-width: 220px;
-      max-height: 180px;
-      object-fit: contain;
-      background: #080d19;
-      border-radius: 12px;
-    }
-
-    .video-option {
-      margin: 20px 0;
-    }
-
-    .video-option label {
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .video-option select {
-      width: 100%;
-      padding: 13px;
-      border-radius: 9px;
-      background: #26314c;
-      color: white;
-      border: 1px solid #5542a0;
-    }
-
-    .video-button {
-      width: 100%;
-      padding: 15px;
-      background: #7657ef;
-      border: none;
-      border-radius: 10px;
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 12px;
-    }
-
-    .video-button:disabled {
-      opacity: 0.6;
-    }
-
-    .video-result {
-      margin-top: 25px;
-      padding: 18px;
-      background: #26314c;
-      border-radius: 12px;
-    }
-
-    .video-result video {
-      width: 100%;
-      max-height: 400px;
-      margin-top: 15px;
-      border-radius: 12px;
-    }
-
-    .download-link {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 12px 20px;
-      background: #7657ef;
-      color: white;
-      text-decoration: none;
-      border-radius: 9px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101020">
+<title>DesignX AI - Video Studio</title>
+<link rel="stylesheet" href="style.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{background:#151b35;padding:18px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:23px;color:#b9a5ff;margin:0}
+header a{color:white;text-decoration:none}
+.container{max-width:1000px;margin:auto;padding:18px}
+.heading{text-align:center;margin:25px 0}
+.heading h2{color:#c4b5fd;font-size:29px}
+.heading p{color:#aab2cf}
+.upload{display:block;background:#191f3e;border:2px dashed #8064f5;border-radius:18px;text-align:center;padding:25px;margin:15px 0;cursor:pointer}
+.upload span{font-size:40px}
+input[type=file]{display:none}
+.panel{background:#151b35;padding:15px;border-radius:16px;margin:18px 0}
+video{width:100%;max-height:450px;background:#050711;border-radius:12px}
+.placeholder{text-align:center;color:#9ca7c7;padding:30px}
+.section-title{color:#c4b5fd;font-size:18px;margin:20px 0 12px}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tool{padding:14px;background:#222a4b;color:white;border:1px solid #414b76;border-radius:11px}
+select,input[type=range]{width:100%;margin-top:9px}
+select{padding:12px;background:#222a4b;color:white;border:1px solid #414b76;border-radius:9px}
+.slider{background:#202744;padding:13px;border-radius:10px;margin:12px 0}
+.slider label{display:flex;justify-content:space-between}
+input[type=range]{accent-color:#a78bfa}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+button{cursor:pointer}
+.action{border:0;border-radius:10px;padding:14px;background:#7657ef;color:white;font-weight:bold}
+.green{background:#16a36b}
+.gray{background:#35405f}
+button:disabled{opacity:.4}
+.note{font-size:12px;color:#aab2cf;line-height:1.6}
+@media(min-width:650px){.tools{grid-template-columns:repeat(4,1fr)}}
+</style>
 </head>
-
 <body>
 
-  <header>
-    <h2>✨ DesignX AI</h2>
-    <p>Professional Video Studio</p>
+<header>
+<h1>🎬 DesignX AI</h1>
+<a href="index.html">← Home</a>
+</header>
 
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="photo-editor.html">Photo Studio</a>
-    </nav>
-  </header>
+<main class="container">
 
-  <main>
+<section class="heading">
+<h2>Professional Video Studio</h2>
+<p>Create cinematic videos and amazing reels.</p>
+</section>
 
-    <section class="video-workspace">
+<label class="upload">
+<span>🎥</span>
+<h3>Upload Your Video</h3>
+<p>Choose a video from your device</p>
+<input type="file" id="videoInput" accept="video/*">
+</label>
 
-      <h1>🎬 Video Studio</h1>
+<label class="upload">
+<span>🎵</span>
+<h3>Upload Background Music</h3>
+<p>Choose an audio file</p>
+<input type="file" id="musicInput" accept="audio/*">
+</label>
 
-      <p>
-        Upload your photos and create creative slideshow videos.
-      </p>
+<section class="panel">
+<h3 class="section-title">Video Preview</h3>
+<div id="videoPlaceholder" class="placeholder">Your video will appear here.</div>
+<video id="videoPreview" controls playsinline hidden></video>
 
-      <label class="video-upload">
-        <strong>Upload Your Photos</strong>
+<h3 class="section-title">Editing Tools</h3>
+<div class="tools">
+<button class="tool" onclick="setSpeed(0.5)">🐢 Slow Motion</button>
+<button class="tool" onclick="setSpeed(1)">▶ Normal Speed</button>
+<button class="tool" onclick="setSpeed(2)">⚡ Fast Motion</button>
+<button class="tool" onclick="setSpeed(0.25)">🎞️ Ultra Slow</button>
+</div>
 
-        <input
-          type="file"
-          id="videoFiles"
-          accept="image/*"
-          multiple
-        >
-      </label>
+<div class="slider">
+<label>Playback Speed <span id="speedValue">1x</span></label>
+<input id="speedControl" type="range" min="0.25" max="2" step="0.25" value="1">
+</div>
 
-      <h3>Media Preview</h3>
+<h3 class="section-title">Cinematic Filters</h3>
+<select id="videoFilter">
+<option value="none">Original</option>
+<option value="contrast(1.2) saturate(1.3)">Cinematic</option>
+<option value="grayscale(1)">Black & White</option>
+<option value="sepia(.7)">Vintage</option>
+<option value="saturate(1.8)">Vibrant</option>
+<option value="brightness(1.15) saturate(1.2)">Bright Glow</option>
+<option value="contrast(1.4)">Drama</option>
+</select>
 
-      <div id="videoPreview" class="video-preview"></div>
+<h3 class="section-title">Trim Video</h3>
+<div class="slider">
+<label>Start Time <span id="startValue">0 sec</span></label>
+<input type="range" id="startTime" min="0" max="0" value="0" step="0.1">
+</div>
+<div class="slider">
+<label>End Time <span id="endValue">0 sec</span></label>
+<input type="range" id="endTime" min="0" max="0" value="0" step="0.1">
+</div>
 
-      <div class="video-option">
-        <label for="videoStyle">Choose Editing Style</label>
+<div class="actions">
+<button class="action gray" onclick="resetVideo()">↩ Reset</button>
+<button class="action green" id="exportBtn" onclick="exportVideo()" disabled>⬇ Export Video</button>
+</div>
 
-        <select id="videoStyle">
-          <option value="cinematic">Cinematic</option>
-          <option value="reels">Trending Reels</option>
-          <option value="professional">Professional</option>
-          <option value="slow">Slow Motion</option>
-          <option value="creative">Creative Effects</option>
-        </select>
-      </div>
+<p class="note">Note: Preview effects and playback speed work in the browser. Export creates a processed WebM video where supported. This is not an AI-generated video service.</p>
+</section>
 
-      <div class="video-option">
-        <label for="videoQuality">Choose Video Quality</label>
+</main>
 
-        <select id="videoQuality">
-          <option value="720">720p HD</option>
-          <option value="1080">1080p Full HD</option>
-        </select>
-      </div>
-
-      <button
-        type="button"
-        id="generateVideo"
-        class="video-button"
-      >
-        ✨ Create My Video
-      </button>
-
-      <div id="videoResult" class="video-result">
-        <h3>Your Video Results</h3>
-        <p>Your created video will appear here.</p>
-      </div>
-
-    </section>
-
-  </main>
-
-  <footer>
-    <h2>✨ DesignX AI</h2>
-    <p>Your Creativity. Your Studio. Your Design.</p>
-    <p>© 2026 DesignX AI. All Rights Reserved.</p>
-  </footer>
-
-  <script src="video.js"></script>
-
+<script src="video.js"></script>
 </body>
 </html>
