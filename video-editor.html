@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+
+  <title>DesignX AI - Video Studio</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .video-workspace {
+      max-width: 950px;
+      margin: 35px auto;
+      padding: 25px;
+      background: #171f35;
+      border: 1px solid #303b55;
+      border-radius: 18px;
+    }
+
+    .video-workspace h1 {
+      margin-bottom: 10px;
+    }
+
+    .video-workspace p {
+      color: #b8c1d6;
+      margin-bottom: 20px;
+    }
+
+    .video-upload {
+      display: block;
+      padding: 25px;
+      border: 2px dashed #7657ef;
+      border-radius: 14px;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .video-upload input {
+      display: block;
+      max-width: 100%;
+      margin: 15px auto 0;
+    }
+
+    .video-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .video-preview img {
+      width: 100%;
+      max-width: 220px;
+      max-height: 180px;
+      object-fit: contain;
+      background: #080d19;
+      border-radius: 12px;
+    }
+
+    .video-option {
+      margin: 20px 0;
+    }
+
+    .video-option label {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .video-option select {
+      width: 100%;
+      padding: 13px;
+      border-radius: 9px;
+      background: #26314c;
+      color: white;
+      border: 1px solid #5542a0;
+    }
+
+    .video-button {
+      width: 100%;
+      padding: 15px;
+      background: #7657ef;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .video-button:disabled {
+      opacity: 0.6;
+    }
+
+    .video-result {
+      margin-top: 25px;
+      padding: 18px;
+      background: #26314c;
+      border-radius: 12px;
+    }
+
+    .video-result video {
+      width: 100%;
+      max-height: 400px;
+      margin-top: 15px;
+      border-radius: 12px;
+    }
+
+    .download-link {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 20px;
+      background: #7657ef;
+      color: white;
+      text-decoration: none;
+      border-radius: 9px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h2>✨ DesignX AI</h2>
+    <p>Professional Video Studio</p>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="photo-editor.html">Photo Studio</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="video-workspace">
+
+      <h1>🎬 Video Studio</h1>
+
+      <p>
+        Upload your photos and create creative slideshow videos.
+      </p>
+
+      <label class="video-upload">
+        <strong>Upload Your Photos</strong>
+
+        <input
+          type="file"
+          id="videoFiles"
+          accept="image/*"
+          multiple
+        >
+      </label>
+
+      <h3>Media Preview</h3>
+
+      <div id="videoPreview" class="video-preview"></div>
+
+      <div class="video-option">
+        <label for="videoStyle">Choose Editing Style</label>
+
+        <select id="videoStyle">
+          <option value="cinematic">Cinematic</option>
+          <option value="reels">Trending Reels</option>
+          <option value="professional">Professional</option>
+          <option value="slow">Slow Motion</option>
+          <option value="creative">Creative Effects</option>
+        </select>
+      </div>
+
+      <div class="video-option">
+        <label for="videoQuality">Choose Video Quality</label>
+
+        <select id="videoQuality">
+          <option value="720">720p HD</option>
+          <option value="1080">1080p Full HD</option>
+        </select>
+      </div>
+
+      <button
+        type="button"
+        id="generateVideo"
+        class="video-button"
+      >
+        ✨ Create My Video
+      </button>
+
+      <div id="videoResult" class="video-result">
+        <h3>Your Video Results</h3>
+        <p>Your created video will appear here.</p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <h2>✨ DesignX AI</h2>
+    <p>Your Creativity. Your Studio. Your Design.</p>
+    <p>© 2026 DesignX AI. All Rights Reserved.</p>
+  </footer>
+
+  <script src="video.js"></script>
+
+</body>
+</html>
